@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { API_URL } from '../config';
+
 import { useAuth } from '../context/AuthContext';
 import {
     Star,
@@ -32,7 +34,7 @@ const EmployeeManagement = () => {
 
     const fetchEmployees = async () => {
         try {
-            const { data } = await axios.get('http://127.0.0.1:5000/api/employees', {
+            const { data } = await axios.get(`${API_URL}/employees`, {
                 headers: { Authorization: `Bearer ${currentUser.token}` }
             });
             setEmployees(data);
@@ -58,11 +60,11 @@ const EmployeeManagement = () => {
         e.preventDefault();
         try {
             if (currentEmployee) {
-                await axios.put(`http://127.0.0.1:5000/api/employees/${currentEmployee._id}`, formData, {
+                await axios.put(`${API_URL}/employees/${currentEmployee._id}`, formData, {
                     headers: { Authorization: `Bearer ${currentUser.token}` }
                 });
             } else {
-                await axios.post('http://127.0.0.1:5000/api/employees', formData, {
+                await axios.post(`${API_URL}/employees`, formData, {
                     headers: { Authorization: `Bearer ${currentUser.token}` }
                 });
             }
@@ -76,7 +78,7 @@ const EmployeeManagement = () => {
     const handleDelete = async (id) => {
         if (window.confirm('Are you sure you want to remove this employee?')) {
             try {
-                await axios.delete(`http://127.0.0.1:5000/api/employees/${id}`, {
+                await axios.delete(`${API_URL}/employees/${id}`, {
                     headers: { Authorization: `Bearer ${currentUser.token}` }
                 });
                 fetchEmployees();

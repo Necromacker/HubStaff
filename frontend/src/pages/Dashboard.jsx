@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { API_URL } from '../config';
+
 import { useAuth } from '../context/AuthContext';
 import { useParams, useNavigate } from 'react-router-dom';
 import ContributionGraph from '../components/ContributionGraph';
@@ -38,7 +40,7 @@ const Dashboard = () => {
         const fetchProfileData = async () => {
             const targetId = id || user._id;
             try {
-                const { data } = await axios.get(`http://127.0.0.1:5000/api/employees/${targetId}/overview`, {
+                const { data } = await axios.get(`${API_URL}/employees/${targetId}/overview`, {
                     headers: { Authorization: `Bearer ${user.token}` }
                 });
                 setProfileUser(data.employee);
@@ -56,7 +58,7 @@ const Dashboard = () => {
 
     const fetchAllEmployees = async () => {
         try {
-            const { data } = await axios.get('http://127.0.0.1:5000/api/employees', {
+            const { data } = await axios.get(`${API_URL}/employees`, {
                 headers: { Authorization: `Bearer ${user.token}` }
             });
             setEmployees(data);
@@ -67,13 +69,13 @@ const Dashboard = () => {
 
     const handleLeaveAction = async (leaveId, status) => {
         try {
-            await axios.put(`http://127.0.0.1:5000/api/leaves/${leaveId}`, 
+            await axios.put(`${API_URL}/leaves/${leaveId}`, 
                 { status },
                 { headers: { Authorization: `Bearer ${user.token}` } }
             );
             // Refresh leaves data
             const targetId = id || user._id;
-            const { data } = await axios.get(`http://127.0.0.1:5000/api/employees/${targetId}/overview`, {
+            const { data } = await axios.get(`${API_URL}/employees/${targetId}/overview`, {
                 headers: { Authorization: `Bearer ${user.token}` }
             });
             setLeavesData(data.leaves);

@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { API_URL } from '../config';
+
 import { useAuth } from '../context/AuthContext';
 import { 
     FilePlus, 
@@ -25,7 +27,7 @@ const Leaves = () => {
 
     const fetchLeaves = async () => {
         try {
-            const { data } = await axios.get('http://127.0.0.1:5000/api/leaves', {
+            const { data } = await axios.get(`${API_URL}/leaves`, {
                 headers: { Authorization: `Bearer ${user.token}` }
             });
             setLeaves(data);
@@ -39,7 +41,7 @@ const Leaves = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await axios.post('http://127.0.0.1:5000/api/leaves', formData, {
+            await axios.post(`${API_URL}/leaves`, formData, {
                 headers: { Authorization: `Bearer ${user.token}` }
             });
             fetchLeaves();
@@ -49,7 +51,7 @@ const Leaves = () => {
 
     const handleUpdateStatus = async (id, status) => {
         try {
-            await axios.put(`http://127.0.0.1:5000/api/leaves/${id}`, { status }, {
+            await axios.put(`${API_URL}/leaves/${id}`, { status }, {
                 headers: { Authorization: `Bearer ${user.token}` }
             });
             fetchLeaves();

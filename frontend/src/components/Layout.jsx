@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { API_URL } from '../config';
+
 import { useAuth } from '../context/AuthContext';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { 
@@ -27,7 +29,7 @@ const Layout = ({ children }) => {
 
     const fetchEmployees = async () => {
         try {
-            const { data } = await axios.get('http://127.0.0.1:5000/api/employees', {
+            const { data } = await axios.get(`${API_URL}/employees`, {
                 headers: { Authorization: `Bearer ${user.token}` }
             });
             setEmployees(data);

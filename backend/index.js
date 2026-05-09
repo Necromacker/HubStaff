@@ -18,7 +18,8 @@ app.use((req, res, next) => {
     next();
 });
 
-// Test Route
+// Test Routes
+app.get('/', (req, res) => res.json({ message: 'HubStaff API is running' }));
 app.get('/api/test', (req, res) => res.json({ message: 'Backend is reachable!' }));
 
 // Routes
@@ -34,8 +35,10 @@ app.use((err, req, res, next) => {
     res.status(statusCode).json({ message: err.message });
 });
 
-const PORT = process.env.PORT || 5000;
+if (process.env.NODE_ENV !== 'production') {
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+    });
+}
 
-app.listen(PORT, '127.0.0.1', () => {
-    console.log(`Server running on http://127.0.0.1:${PORT}`);
-});
+module.exports = app;

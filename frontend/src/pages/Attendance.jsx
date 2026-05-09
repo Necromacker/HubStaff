@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
+import { API_URL } from '../config';
+
 import { useAuth } from '../context/AuthContext';
 import ContributionGraph from '../components/ContributionGraph';
 import { 
@@ -21,7 +23,7 @@ const Attendance = () => {
 
     const fetchRecords = async () => {
         try {
-            const { data } = await axios.get('http://127.0.0.1:5000/api/attendance', {
+            const { data } = await axios.get(`${API_URL}/attendance`, {
                 headers: { Authorization: `Bearer ${user.token}` }
             });
             setRecords(data);
@@ -36,7 +38,7 @@ const Attendance = () => {
         setMarkingAttendance(true);
         const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         try {
-            await axios.post('http://127.0.0.1:5000/api/attendance', {
+            await axios.post(`${API_URL}/attendance`, {
                 status,
                 timeIn: status === 'Present' ? time : null,
             }, {
